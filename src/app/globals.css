@@ -1,0 +1,516 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-spider-black: #0a0a0f;
+  --color-spider-surface: #11111a;
+  --color-spider-panel: #161623;
+  --color-spider-panel-light: #1e1e30;
+  --color-miles-red: #e6192e;
+  --color-miles-red-bright: #ff2a3c;
+  --color-miles-red-dark: #9c0c1b;
+  --color-verse-cyan: #00e5ff;
+  --color-verse-magenta: #ff2a85;
+  --color-venom-gold: #ffd600;
+  --color-comic-paper: #f8f9fa;
+  --color-comic-muted: #b4b9cc;
+
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-graffiti: var(--font-marker), cursive, sans-serif;
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0f;
+    color: #f8f9fa;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e6192e;
+    border-radius: 9999px;
+  }
+}
+
+/* =========================================================
+   SPIDER-VERSE TEXTURES & RESPONSIVE ENVELOPE VARIABLES
+   ========================================================= */
+:root {
+  --background-texture: url('/assets/textura-fondo.jpg');
+  --envelope-texture: url('/assets/textura-sobre.jpg');
+  --env-w: min(88vw, 330px);
+  --env-h: min(61.6vw, 232px);
+}
+
+@media (min-width: 480px) {
+  :root {
+    --env-w: 370px;
+    --env-h: 256px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --env-w: 420px;
+    --env-h: 290px;
+  }
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #090910;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(230, 25, 46, 0.14) 0%, rgba(10, 10, 15, 0.35) 55%, rgba(6, 6, 10, 0.72) 100%),
+    var(--background-texture);
+  background-size: cover;
+  background-position: center;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  z-index: 1000;
+}
+
+.envelope-stage-ambient {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top & bottom cues around closed envelope */
+.envelope-cue-top {
+  position: relative;
+  z-index: 12;
+  margin-bottom: clamp(1rem, 3.5vh, 1.85rem);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.envelope-cue-hidden {
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  pointer-events: none;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: var(--env-w);
+  height: var(--env-h);
+  animation:
+    slideInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    floatStandby 4s ease-in-out infinite 1.2s;
+  cursor: pointer;
+  z-index: 10;
+  outline: none;
+}
+
+.envelope-wrapper.open {
+  animation: none;
+  transform: none;
+  opacity: 1;
+  cursor: default;
+}
+
+.envelope-wrapper.clicked {
+  animation: envelopeClickBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background-color: #12121a;
+  background-image: var(--envelope-texture);
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  border: 2px solid rgba(230, 25, 46, 0.72);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.75),
+    6px 6px 0 rgba(230, 25, 46, 0.65),
+    -4px -4px 0 rgba(0, 229, 255, 0.45);
+  z-index: 1;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background-color: #161622;
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 15, 0.12) 0%, rgba(10, 10, 15, 0.42) 100%),
+    var(--envelope-texture);
+  background-size: cover;
+  background-position: bottom;
+  clip-path: polygon(0 100%, 0 0, 50% 54%, 100% 0, 100% 100%);
+  border-radius: 0 0 10px 10px;
+  z-index: 3;
+  filter: drop-shadow(0 -2px 4px rgba(230, 25, 46, 0.35));
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--env-h) * 0.62);
+  background-color: #181826;
+  background-image:
+    linear-gradient(180deg, rgba(230, 25, 46, 0.15) 0%, rgba(10, 10, 15, 0.3) 100%),
+    var(--envelope-texture);
+  background-size: cover;
+  background-position: top;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition:
+    transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    filter 0.8s ease;
+  z-index: 4;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65)) brightness(1.04);
+}
+
+.envelope-flap.open {
+  transform: rotateX(180deg);
+  z-index: 0;
+  filter: drop-shadow(0 -5px 8px rgba(0, 0, 0, 0.3)) brightness(0.75);
+}
+
+/* Spider Wax Seal on Flap Center */
+.envelope-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.envelope-seal.opened {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4) rotate(25deg);
+}
+
+.hidden-envelope {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+/* =========================================================
+   INVITATION CARD & SPIDER-VERSE INNER SURFACE TEXTURE
+   ========================================================= */
+.spider-card-bg {
+  background-color: #0b0b12;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(230, 25, 46, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(0, 229, 255, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 62%, rgba(255, 42, 133, 0.1) 0%, transparent 48%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 14px 14px;
+}
+
+.invitation-card {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--env-w) * 0.05);
+  width: calc(var(--env-w) * 0.9);
+  height: calc(var(--env-h) - 16px);
+  background-color: #0b0b12;
+  z-index: 2;
+  border-radius: 10px;
+  border: 2px solid rgba(230, 25, 46, 0.65);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+    left 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.95s ease;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.invitation-card.phase-0 > *,
+.invitation-card.phase-1 > *,
+.invitation-card.phase-2 > *,
+.invitation-card.phase-3 > * {
+  pointer-events: none;
+}
+
+.invitation-card.phase-2 {
+  transform: translateY(calc(var(--env-h) * -0.95)) rotate(-2.5deg) scale(1.04);
+  z-index: 2;
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(230, 25, 46, 0.4);
+}
+
+.invitation-card.phase-3 {
+  transform: translateY(calc(var(--env-h) * -0.95)) rotate(-2.5deg) scale(1.04);
+  z-index: 20;
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(0, 229, 255, 0.35);
+}
+
+.invitation-card.phase-4 {
+  left: calc(-50vw + var(--env-w) / 2);
+  top: calc(-50dvh + var(--env-h) / 2);
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  transform: none;
+  z-index: 25;
+  border-radius: 0;
+  border-color: transparent;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: none;
+}
+
+/* Settled full-viewport mode so rotating mobile or resizing desktop stays pixel-perfect */
+.invitation-card.phase-5 {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  z-index: 25;
+  border-radius: 0;
+  border: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: none;
+  transition: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   SPIDER-VERSE COMIC PANELS & EFFECTS
+   ========================================================= */
+.comic-panel {
+  background: linear-gradient(155deg, rgba(24, 24, 38, 0.96) 0%, rgba(15, 15, 24, 0.98) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 5px 5px 0 #e6192e;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.comic-panel:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 #e6192e;
+}
+
+.comic-panel-cyan {
+  background: linear-gradient(155deg, rgba(22, 26, 40, 0.96) 0%, rgba(14, 16, 26, 0.98) 100%);
+  border: 2px solid rgba(0, 229, 255, 0.32);
+  box-shadow: 5px 5px 0 #00e5ff;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.comic-panel-cyan:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 #00e5ff;
+}
+
+.comic-panel-magenta {
+  background: linear-gradient(155deg, rgba(30, 18, 34, 0.96) 0%, rgba(16, 13, 24, 0.98) 100%);
+  border: 2px solid rgba(255, 42, 133, 0.35);
+  box-shadow: 5px 5px 0 #ff2a85;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.comic-panel-magenta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 #ff2a85;
+}
+
+.comic-panel-gold {
+  background: linear-gradient(155deg, rgba(30, 25, 18, 0.96) 0%, rgba(16, 15, 22, 0.98) 100%);
+  border: 2px solid rgba(255, 214, 0, 0.38);
+  box-shadow: 5px 5px 0 #ffd600;
+}
+
+.glitch-title {
+  text-shadow:
+    3px 0 0 rgba(0, 229, 255, 0.85),
+    -3px 0 0 rgba(230, 25, 46, 0.95),
+    0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.glitch-title-sm {
+  text-shadow:
+    1.5px 0 0 rgba(0, 229, 255, 0.75),
+    -1.5px 0 0 rgba(230, 25, 46, 0.9);
+}
+
+.halftone-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+.spider-btn-primary {
+  background: linear-gradient(135deg, #e6192e 0%, #c81024 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 4px 4px 0 #00e5ff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.spider-btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #00e5ff;
+  filter: brightness(1.06);
+}
+
+.spider-btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #00e5ff;
+}
+
+.spider-btn-secondary {
+  background: rgba(18, 18, 30, 0.92);
+  color: #f8f9fa;
+  border: 2px solid #00e5ff;
+  box-shadow: 4px 4px 0 #e6192e;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.spider-btn-secondary:hover {
+  background: rgba(0, 229, 255, 0.14);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #e6192e;
+}
+
+.spider-btn-secondary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #e6192e;
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+@keyframes slideInUp {
+  0% {
+    transform: translateY(70vh) scale(0.65);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatStandby {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes envelopeClickBounce {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  40% {
+    transform: scale(0.94) translateY(8px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes spiderSensePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(230, 25, 46, 0.7),
+      0 0 0 0 rgba(0, 229, 255, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(230, 25, 46, 0),
+      0 0 0 22px rgba(0, 229, 255, 0);
+  }
+}
+
+.animate-spider-sense {
+  animation: spiderSensePulse 2.2s ease-out infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    height: 22%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.animate-wave {
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+/* =========================================================
+   CONTINUOUS FALLING SPIDER-MAN MASKS BACKGROUND
+   ========================================================= */
+.spider-mask-fall {
+  position: absolute;
+  top: -80px;
+  will-change: transform;
+  animation-name: spiderMaskFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.spider-mask-sway {
+  will-change: transform;
+  animation-name: spiderMaskSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes spiderMaskFall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 118vh, 0);
+  }
+}
+
+@keyframes spiderMaskSway {
+  0% {
+    transform: translateX(-14px) rotate(-14deg);
+  }
+  100% {
+    transform: translateX(14px) rotate(14deg);
+  }
+}
