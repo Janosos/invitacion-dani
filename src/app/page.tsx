@@ -282,9 +282,27 @@ export default function Home() {
                 Acompáñanos a festejar este día tan especial lleno de música, alegría y mucha energía arácnida.
               </p>
 
-              {/* Hero Comic Artwork Frame */}
-              <div className="relative mt-7 sm:mt-9 w-full overflow-hidden rounded-2xl border-2 border-white/20 bg-spider-panel shadow-[7px_7px_0_#e6192e,-4px_-4px_0_#00e5ff]">
-                <div className="relative aspect-video w-full overflow-hidden">
+              {/* Hero Comic Artwork Frame — Clean unobstructed artwork + integrated top/bottom comic strips */}
+              <div className="relative mt-6 sm:mt-9 w-full overflow-hidden rounded-2xl border-2 border-white/20 bg-spider-panel shadow-[4px_4px_0_#e6192e,-3px_-3px_0_#00e5ff] sm:shadow-[7px_7px_0_#e6192e,-4px_-4px_0_#00e5ff]">
+                {/* Top Comic Issue Header Bar */}
+                <div className="flex items-center justify-between gap-2 border-b border-white/15 bg-spider-black/95 px-3.5 py-2 sm:px-5 sm:py-2.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <MilesSpiderEmblem className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+                    <span className="hidden sm:inline text-xs font-bold uppercase tracking-[0.16em] text-verse-cyan">
+                      Edición Especial
+                    </span>
+                    <span className="hidden sm:inline text-white/30">•</span>
+                    <span className="font-display text-xs sm:text-sm uppercase tracking-wider text-white truncate">
+                      Tierra-1610
+                    </span>
+                  </div>
+                  <span className="font-graffiti text-xs sm:text-sm text-venom-gold -rotate-2 shrink-0">
+                    #SpiderBirthday
+                  </span>
+                </div>
+
+                {/* Unobstructed 16:9 Artwork */}
+                <div className="relative aspect-video w-full overflow-hidden bg-spider-black">
                   <Image
                     src="/assets/miles-hero-new.jpeg"
                     alt="La Nanic saltando en una escena nocturna estilo Spider-Verse de Brooklyn con telarañas de neón"
@@ -293,45 +311,33 @@ export default function Home() {
                     sizes="(max-width: 1024px) 100vw, 960px"
                     className="object-cover object-center transition-transform duration-700 hover:scale-105"
                   />
-                  {/* Gradient scrim for readability of overlay badges */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-spider-black via-spider-black/25 to-transparent" />
+                </div>
 
-                  {/* Top-left Comic Issue Stamp */}
-                  <div className="absolute top-3 left-3 sm:top-5 sm:left-5 flex items-center gap-2 rounded-lg border-2 border-white bg-spider-black/90 px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-[3px_3px_0_#e6192e]">
-                    <MilesSpiderEmblem className="h-6 w-6 sm:h-8 sm:w-8" />
-                    <div className="text-left leading-none">
-                      <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-verse-cyan">
-                        Edición Especial
-                      </span>
-                      <span className="font-display text-xs sm:text-sm uppercase tracking-wider text-white">
-                        Tierra-1610
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Top-right Graffiti Tag */}
-                  <div className="hidden sm:flex absolute top-5 right-5 -rotate-3 rounded-lg border-2 border-venom-gold bg-spider-black/85 px-3 py-1.5 shadow-[3px_3px_0_#ff2a85]">
-                    <span className="font-graffiti text-sm text-venom-gold">
-                      #SpiderBirthday
+                {/* Bottom Integrated Event Strip (Mobile & Desktop balanced 3-column bar) */}
+                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/15 bg-spider-black/95">
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2.5 sm:py-3">
+                    <span className="material-symbols-outlined text-[18px] text-miles-red-bright">
+                      calendar_month
+                    </span>
+                    <span className="text-[11px] sm:text-sm font-bold uppercase tracking-wide text-white leading-tight">
+                      09 de Enero
                     </span>
                   </div>
-
-                  {/* Bottom Highlight Strip inside Hero Frame */}
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-miles-red px-3 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-[2px_2px_0_#000]">
-                        <span className="material-symbols-outlined text-[16px]">calendar_month</span>
-                        09 de Enero
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-spider-black/90 border border-verse-cyan px-3 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider text-verse-cyan shadow-[2px_2px_0_#000]">
-                        <span className="material-symbols-outlined text-[16px]">schedule</span>
-                        11:00 AM
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-spider-black/90 border border-verse-magenta px-3 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-[2px_2px_0_#000]">
-                        <span className="material-symbols-outlined text-[16px] text-verse-magenta">location_on</span>
-                        San Pedro
-                      </span>
-                    </div>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2.5 sm:py-3">
+                    <span className="material-symbols-outlined text-[18px] text-verse-cyan">
+                      schedule
+                    </span>
+                    <span className="text-[11px] sm:text-sm font-bold uppercase tracking-wide text-verse-cyan leading-tight">
+                      11:00 AM
+                    </span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2.5 sm:py-3">
+                    <span className="material-symbols-outlined text-[18px] text-verse-magenta">
+                      location_on
+                    </span>
+                    <span className="text-[11px] sm:text-sm font-bold uppercase tracking-wide text-white leading-tight">
+                      San Pedro
+                    </span>
                   </div>
                 </div>
               </div>

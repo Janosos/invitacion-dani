@@ -26,11 +26,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL
-  : process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://invitacion-la-nanic.vercel.app";
+
+const ogImageUrl = `${siteUrl}/bannerseo.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,8 +44,12 @@ export const metadata: Metadata = {
     "Spider-Verse",
     "San Pedro",
   ],
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     type: "website",
+    url: siteUrl,
     locale: "es_MX",
     siteName: "Cumpleaños de La Nanic",
     title: "La Nanic • ¡Cumpleaños en el Spider-Verse!",
@@ -54,7 +57,8 @@ export const metadata: Metadata = {
       "Te invitamos a celebrar a la nanic el 09 de Enero a partir de las 11:00 AM en San Pedro. Mesa de regalos: sobrecito.",
     images: [
       {
-        url: "/bannerseo.jpg",
+        url: ogImageUrl,
+        secureUrl: ogImageUrl,
         width: 1200,
         height: 630,
         alt: "Invitación de Cumpleaños de La Nanic - Spider-Man Miles Morales",
@@ -67,7 +71,7 @@ export const metadata: Metadata = {
     title: "La Nanic • ¡Cumpleaños en el Spider-Verse!",
     description:
       "09 de Enero a partir de las 11:00 AM en San Pedro. Mesa de regalos: sobrecito.",
-    images: ["/bannerseo.jpg"],
+    images: [ogImageUrl],
   },
   robots: {
     index: true,
