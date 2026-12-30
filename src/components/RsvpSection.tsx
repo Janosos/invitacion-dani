@@ -308,34 +308,18 @@ export default function RsvpSection({ onConfirmed }: RsvpSectionProps) {
                 </div>
               )}
 
-              {/* Submit + Direct WhatsApp Row */}
-              <div className="mt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              {/* Submit Button (WhatsApp button appears only after saving to Google Sheets) */}
+              <div className="mt-1">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="spider-btn-primary flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold uppercase tracking-wider disabled:opacity-60 cursor-pointer"
+                  className="spider-btn-primary w-full inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold uppercase tracking-wider disabled:opacity-60 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[20px]">
                     {isSubmitting ? "progress_activity" : "how_to_reg"}
                   </span>
                   <span>{isSubmitting ? "Guardando..." : "Confirmar asistencia"}</span>
                 </button>
-
-                <a
-                  href={buildWhatsAppUrl({
-                    name: name.trim() || "Invitado",
-                    attendance,
-                    guests: attendance === "Sí asistiré" ? guests : 0,
-                    message: message.trim(),
-                  })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="spider-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider"
-                  title="Enviar mensaje por WhatsApp"
-                >
-                  <span className="material-symbols-outlined text-[19px] text-[#25D366]">chat</span>
-                  <span>WhatsApp</span>
-                </a>
               </div>
             </form>
           )}
