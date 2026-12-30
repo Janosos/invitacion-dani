@@ -6,6 +6,7 @@ import Confetti from "react-confetti";
 import EnvelopeWrapper from "../components/EnvelopeWrapper";
 import AudioPlayer from "../components/AudioPlayer";
 import FallingSpiderMasks from "../components/FallingSpiderMasks";
+import RsvpSection from "../components/RsvpSection";
 import {
   MilesSpiderEmblem,
   SpiderGiftEnvelopeIcon,
@@ -243,6 +244,9 @@ export default function Home() {
                 </a>
                 <a href="#sobrecito" className="hover:text-venom-gold transition-colors">
                   Sobrecito
+                </a>
+                <a href="#confirmar" className="hover:text-verse-cyan transition-colors">
+                  Confirmar
                 </a>
               </nav>
 
@@ -565,7 +569,12 @@ export default function Home() {
             </section>
 
             {/* =====================================================
-                5. CELEBRACIÓN INTERACTIVA SPIDER-VERSE
+                5. CONFIRMACIÓN DE ASISTENCIA (GOOGLE SHEETS + WHATSAPP)
+               ===================================================== */}
+            <RsvpSection onConfirmed={handleTriggerCelebration} />
+
+            {/* =====================================================
+                6. CELEBRACIÓN INTERACTIVA SPIDER-VERSE
                ===================================================== */}
             <section className="comic-panel rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
               <div className="absolute inset-0 halftone-dots opacity-20 pointer-events-none" />
